@@ -233,20 +233,44 @@ export default function HomePage() {
         className="scroll-mt-20 py-20 lg:py-28 bg-[#F8F2E8] border-b border-[#EADFD2]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42]">
-              THE PARENTING JOURNEY
+              LEARNING ACADEMY
             </span>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#251C1E]">
-              Guidance for every stage of growing a family.
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#251C1E] leading-tight">
+              One journey. Every stage. Everything you need to know.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#6E6466] leading-relaxed">
-              From preparing for conception to navigating early childhood, explore six educational programs designed to support your family&apos;s journey.
+            <p className="mt-4 text-lg sm:text-xl font-medium text-[#251C1E]/90 leading-relaxed">
+              Help parents understand and support their child&apos;s development across every stage of life.
             </p>
+            <p className="mt-3 text-base text-[#6E6466] leading-relaxed max-w-2xl mx-auto">
+              Six comprehensive programs covering pre-conception, pregnancy, newborn, infant, toddler, and early childhood — all designed to help you make more confident parenting decisions.
+            </p>
+
+            {/* Two Prominent CTA Buttons Side by Side */}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+              <a
+                href="#six-course-cards"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#4B0C1B] focus:outline-none"
+              >
+                <span>View Courses</span>
+              </a>
+
+              <Link
+                href="/all-in-one-bundle"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#0284C7] focus:outline-none"
+              >
+                <span>All-in-One Bundle</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           {/* Six Original Stage-Based Courses: 2 cols mobile/tablet, 3 cols desktop */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
+          <div
+            id="six-course-cards"
+            className="scroll-mt-24 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch"
+          >
             {COURSES.map((course) => (
               <CourseCard key={course.slug} course={course} />
             ))}
