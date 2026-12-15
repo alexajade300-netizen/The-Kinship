@@ -1,33 +1,21 @@
-export type SpecializedLabelVariant = "best-seller" | "bundle-save" | "free-gift";
-
-export interface SpecializedLabel {
-  text: string;
-  variant: SpecializedLabelVariant;
-}
-
 export interface SpecializedProgramData {
   slug: string;
   title: string;
   ageRange: string;
-  price: string;
-  reviewsCount: number;
-  rating: number;
-  labels: SpecializedLabel[];
+  price?: string;
+  reviewsCount?: number;
+  rating?: number;
   image: string;
   altText: string;
-  tagline: string;
-  shortDescription: string;
-  overview: string;
-  includedLabel?: string;
-  includedItems?: string[];
+  promiseLine: string;
+  realityAndReassurance: string[];
+  kinshipPromise: string;
+  learningOutcomes: string[];
   /**
    * Configure the live checkout URL here when payment integration is ready.
    * Leave empty ("") while checkout is pending so users are never routed to an incorrect destination.
    */
   checkoutUrl: string;
-  keyHighlights: string[];
-  whoItIsFor: string[];
-  faqs: { question: string; answer: string }[];
 }
 
 export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
@@ -38,189 +26,134 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
     price: "Rs. 21,900 PKR",
     reviewsCount: 181,
     rating: 5,
-    labels: [],
     image: "/images/specialized-little-baby.jpg",
-    altText: "Little Baby Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
-    tagline:
-      "Calm, responsive sleep foundations tailored to the rapidly changing 4–16 week window.",
-    shortDescription:
-      "Support early circadian rhythm development, gentle settling, and realistic daytime rhythms during the first four months.",
-    overview:
-      "The 4 to 16 week stage brings rapid biological shifts as newborn sleep matures into early day-night rhythms. Little Baby: Sleep Program gives parents calm, practical guidance for reading sleepy cues, shaping comfortable sleep environments, and supporting longer stretches of rest without rigid schedules or pressure.",
+    altText:
+      "Little Baby: Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
+    promiseLine:
+      "Help parents approach a settling attempt with a simple sequence: check needs and safety, choose one gentle response, observe for about five minutes, and reassess deliberately—without promising to stop every cry or produce longer overnight stretches.",
+    realityAndReassurance: [
+      "Feeling tense, exhausted, and uncertain during naps or bedtime when your baby fusses or cries, worrying that pausing means missing a need or ignoring your baby.",
+      "Switching rapidly between rocking, shushing, patting, or picking up—or layering several soothing inputs at once—before seeing whether one response helps.",
+      "Expecting immediate quiet or sleep, or judging a response by a single sound rather than observing changes in crying, body, and alertness.",
+      "Needing clear guidance on when ordinary fussiness calls for contacting a health care provider and a safe pause plan when frustration rises.",
+    ],
+    kinshipPromise:
+      "Help parents approach a settling attempt with a simple sequence: check needs and safety, choose one gentle response, observe for about five minutes, and reassess deliberately—without promising to stop every cry or produce longer overnight stretches.",
+    learningOutcomes: [
+      "Replace frantic method switching with a clear **Check, Choose, Observe, Reassess** sequence and quick reference card.",
+      "Check common needs and visible discomfort (hunger cues, diaper, burping, tiredness, temperature, and clothing/finger/toe irritations) before choosing how to soothe.",
+      "Select one gentle settling response at a time (such as soft talking, gentle touch, holding, rocking, a pacifier, or white noise) and distinguish awake soothing from safe sleep positioning.",
+      "Observe shifts in crying, body tension, and alertness across an ~5-minute guide window without treating a timer as more important than safety.",
+      "Know when to repeat or change a response, when to contact a health care provider, and how to safely place a baby on their back in a clear sleep space and take a break or ask for help when frustration rises.",
+    ],
     checkoutUrl: "",
-    keyHighlights: [
-      "Understanding newborn-to-infant sleep biology between weeks 4 and 16.",
-      "Supporting early circadian cues with light, feeding, and calm wind-down routines.",
-      "Reading sleepy and overtired signals before fussiness escalates.",
-      "Safe sleep environment essentials aligned with current pediatric guidance.",
-      "Gentle, responsive soothing frameworks that adapt to your baby's temperament.",
-      "Practical nap rhythm expectations and flexible daily flow strategies.",
-    ],
-    whoItIsFor: [
-      "Parents of babies aged 4 to 16 weeks navigating unpredictable naps and evening fussiness.",
-      "Families wanting gentle, responsive sleep education without strict clock-based schedules.",
-      "Expecting or new parents preparing ahead for the transition out of the earliest newborn weeks.",
-    ],
-    faqs: [
-      {
-        question: "Is this program suitable if my baby is still waking frequently to feed?",
-        answer:
-          "Yes. Night waking for feeding is biologically expected between 4 and 16 weeks. This program works alongside responsive feeding while helping families build sustainable rest rhythms.",
-      },
-      {
-        question: "Does this involve leaving a young baby to cry?",
-        answer:
-          "No. The program focuses on responsive settling, soothing strategies, environmental adjustments, and realistic developmental expectations appropriate for 4–16 week babies.",
-      },
-    ],
   },
   {
     slug: "big-baby-sleep-program",
-    title: "Big Baby: Sleep Program",
-    ageRange: "4–8 Months",
+    title: "Big Baby: Sleep Program (Ages 4 to 8 Months)",
+    ageRange: "Ages 4–8 Months",
     price: "Rs. 21,900 PKR",
     reviewsCount: 111,
     rating: 5,
-    labels: [],
     image: "/images/specialized-big-baby.jpg",
-    altText: "Big Baby Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
-    tagline:
-      "Steady, practical guidance through the 4-month sleep maturation, nap transitions, and rolling milestones.",
-    shortDescription:
-      "Navigate sleep cycle maturation, nap consolidation, and changing night needs with clarity from 4 to 8 months.",
-    overview:
-      "Between 4 and 8 months, infant sleep architecture shifts toward adult-like cycles while motor milestones, separation awareness, and feeding transitions reshape daily rest. Big Baby: Sleep Program walks you through structuring age-appropriate wake windows, consolidating naps gently, and responding calmly to night wakings.",
+    altText:
+      "Big Baby: Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
+    promiseLine:
+      "Within 14 days, complete your chosen four-step bedtime sequence on at least five nights in one seven-day period—focused on practicing a repeatable routine rather than guaranteeing sleep or smooth bedtimes every night.",
+    realityAndReassurance: [
+      "Caring for a larger baby (4–8 months) can make carrying, holding, lifting, settling, and switching positions more physically demanding while deciding what comes next with your hands full.",
+      "Adding extra bedtime activities or keeping an activity like a bath when lifting, transfers, or supply gathering creates too much friction—or changing the order from night to night and wondering if you're missing a step.",
+      "Having a routine go differently on tired or late evenings and feeling like one imperfect night means the routine failed.",
+      "A routine does not have to be long or elaborate to work, and you can adjust a single troublesome step without discarding the parts that already work.",
+    ],
+    kinshipPromise:
+      "Within 14 days, complete your chosen four-step bedtime sequence on at least five nights in one seven-day period—focused on practicing a repeatable routine rather than guaranteeing sleep or smooth bedtimes every night.",
+    learningOutcomes: [
+      "Pinpoint where bedtime stalls by recording the start cue, first stall, task/transition, friction source (physical effort, uncertainty, or household interruption), and one part that already works.",
+      "Screen candidate activities with the **Four Step Fit Checklist** (bedtime cue, physical demand, supplies, sequence position, time fit, repeatability) and separate four chosen steps from optional extras.",
+      "Set the repeatable step order, keep supplies within reach where each step begins, and use the **Core and Flex Rule** when bedtime runs late or needs a defined variation.",
+      "Track nightly step completion, flexible forms, and interruptions across a 14-day practice window using the **Bedtime Friction and Practice Worksheet**.",
+      "Apply **One Step Revision** after spotting a recurring mismatch—changing one step or its setup while keeping the surrounding three steps steady.",
+    ],
     checkoutUrl: "",
-    keyHighlights: [
-      "Navigating the 4-month sleep maturation shift with steady, calm routines.",
-      "Structuring flexible wake windows and nap transitions (3 naps to 2 naps).",
-      "Supporting babies through rolling, sitting, and early separation awareness.",
-      "Balancing solids introduction, milk feeds, and overnight rest.",
-      "Step-by-step gentle settling options tailored to your family's comfort level.",
-    ],
-    whoItIsFor: [
-      "Parents of babies aged 4 to 8 months experiencing frequent night wakings or short naps.",
-      "Families navigating the transition from 4 naps down to 3 or 2 predictable naps.",
-      "Caregivers wanting clear, step-by-step support through developmental sleep disruptions.",
-    ],
-    faqs: [
-      {
-        question: "What if my baby only takes 30-minute catnaps right now?",
-        answer:
-          "Short naps are common around 4–5 months as sleep cycles mature. The program explains why they happen and offers practical strategies for timing, environment, and nap lengthening.",
-      },
-      {
-        question: "How can I apply this alongside daytime routines?",
-        answer:
-          "Each module offers clear age-appropriate timing guides and calm settling steps designed to fit flexibly into everyday family schedules.",
-      },
-    ],
   },
   {
-    slug: "sleep-bundle-deal",
-    title: "Sleep Bundle: Deal",
-    ageRange: "0–5 Years",
-    price: "Rs. 54,500 PKR",
-    reviewsCount: 127,
-    rating: 5,
-    labels: [
-      { text: "BEST SELLER", variant: "best-seller" },
-      { text: "BUNDLE & SAVE", variant: "bundle-save" },
+    slug: "screen-time-digital-parenting",
+    title: "Screen Time and Digital Parenting (Ages 2 to 12)",
+    ageRange: "Ages 2–12",
+    image: "/images/specialized-screen-time.jpg",
+    altText:
+      "Screen Time and Digital Parenting (Ages 2 to 12) — Dr. Mason Blake's Blueprint Series course cover",
+    promiseLine:
+      "Within 14 days, establish a written tablet-to-play routine for one recurring daily gap, with three accessible activity choices and a consistent response to protest or requests for your attention—without promising smooth transitions or immediate independent play.",
+    realityAndReassurance: [
+      "Recurring tablet requests at predictable seams in the day (like dinner preparation, chores, or trying to sit down), followed by protest, repeated asks, or your child looking to you to invent the next activity.",
+      "Feeling guilty about wanting a break or feeling pressured to entertain and direct play constantly once the tablet goes away.",
+      "Play materials that are out of sight, hard to reach or use independently, crowded into too many choices, or lacking a clear first step.",
+      "Knowing that transitions won't always be protest-free or start play immediately, and that you can shape a repeatable routine without eliminating screens or taking over play.",
     ],
-    image: "/images/specialized-sleep-bundle.png",
-    altText: "Sleep Bundle: Deal — sleep program bundle collage covering babies and children 0–5 years",
-    tagline:
-      "Every stage-based sleep program plus dedicated guides for twins, second children, and family travel.",
-    shortDescription:
-      "Our complete 0–5 year sleep collection uniting nine specialized programs and family transition guides.",
-    overview:
-      "Sleep needs evolve continuously from the earliest newborn days through preschool years—and life circumstances like travel, welcoming a second child, or raising twins bring their own realities. The Sleep Bundle: Deal brings together all nine specialized sleep components from 0 to 5 years in one cohesive, value-packed collection.",
-    includedLabel: "All 9 Included Components",
-    includedItems: [
-      "0–4 Weeks",
-      "4–16 Weeks",
-      "4–8 Months",
-      "9–12 Months",
-      "1–2 Years",
-      "2–5 Years",
-      "Twins",
-      "Second Child",
-      "Family Travel",
+    kinshipPromise:
+      "Within 14 days, establish a written tablet-to-play routine for one recurring daily gap, with three accessible activity choices and a consistent response to protest or requests for your attention—without promising smooth transitions or immediate independent play.",
+    learningOutcomes: [
+      "Observe when tablet requests happen in a recurring daily gap and how your child responds when the tablet is unavailable.",
+      "State a clear tablet endpoint and rule in advance without promising constant entertainment.",
+      "Set up three visible, reachable, age-appropriate play options (grouped for ages 2–3, 4–7, and 8–12 and tailored to the child's interests and abilities) and follow a consistent handoff order.",
+      "Use a brief response that acknowledges disappointment, restates the limit, and points to prepared choices—while keeping your role contained when asked to play.",
+      "Use the **Play Start Check** (*reach*, *choice*, *first step*) to adjust one feature at a time when play stalls, and refresh the routine over 14 days and as your child grows.",
     ],
     checkoutUrl: "",
-    keyHighlights: [
-      "Continuous age-by-stage coverage from 0–4 Weeks all the way through 2–5 Years.",
-      "Dedicated Twins module for synchronizing feeds, naps, and shared nursery setups.",
-      "Second Child guide for balancing toddler routines alongside a new baby's sleep.",
-      "Family Travel playbook for time zones, unfamiliar spaces, and disrupted schedules.",
-      "Significant savings compared to purchasing individual age programs separately.",
-    ],
-    whoItIsFor: [
-      "Parents seeking one complete sleep reference from birth through age 5.",
-      "Growing families expecting a second child or preparing for life with twins.",
-      "Families who travel frequently and want adaptable sleep strategies on the go.",
-    ],
-    faqs: [
-      {
-        question: "Do I get access to all nine components immediately?",
-        answer:
-          "Yes. The Sleep Bundle: Deal includes all six age-stage modules (0–4 Weeks through 2–5 Years) plus the Twins, Second Child, and Family Travel guides.",
-      },
-      {
-        question: "Is this helpful if my child is already past the newborn stage?",
-        answer:
-          "Yes. You can jump straight into your child's current age bracket and still rely on upcoming stages, travel guidance, and sibling transition modules.",
-      },
-    ],
   },
   {
-    slug: "toddler-bundle-deal",
-    title: "Toddler Bundle: Deal",
-    ageRange: "1–5 Years",
-    price: "Rs. 36,300 PKR",
-    reviewsCount: 31,
-    rating: 5,
-    labels: [{ text: "BUNDLE & SAVE", variant: "bundle-save" }],
-    image: "/images/specialized-toddler-bundle.png",
-    altText: "Toddler Bundle: Deal — laptop, mobile guides, Rest Assured book, and Save 20% + free book badge",
-    tagline:
-      "Four coordinated programs covering toddler sleep, preschool rest, everyday parenting, and potty training.",
-    shortDescription:
-      "A four-course early years bundle supporting sleep, emotional guidance, boundaries, and toilet learning from 1 to 5 years.",
-    overview:
-      "The toddler and preschool years introduce big developmental leaps: bedtime stalling, big feelings, boundary testing, and transitioning out of diapers. Toddler Bundle: Deal pairs four complementary courses—Toddler Sleep, Pre-School Sleep, Parenting Toddlers, and Potty Training—so every daily transition supports the rest.",
-    includedLabel: "All 4 Included Products",
-    includedItems: [
-      "Toddler Sleep Course",
-      "Pre-School Sleep Course",
-      "Parenting Toddlers Course",
-      "Potty Training Course",
+    slug: "toddler-tantrums-positive-discipline",
+    title: "Toddler Tantrums and Positive Discipline (Ages 1 to 5)",
+    ageRange: "Ages 1–5",
+    image: "/images/specialized-toddler-tantrums.jpg",
+    altText:
+      "Toddler Tantrums and Positive Discipline (Ages 1 to 5) — Dr. Mason Blake's Blueprint Series course cover",
+    promiseLine:
+      "Within 14 days, create a written plan for three agreed boundaries—each with a clear definition and a response prepared in advance—without promising that tantrums or crying will stop.",
+    realityAndReassurance: [
+      "Feeling pulled between holding a boundary and easing a child's distress during familiar transitions like ending screen time or leaving the playground, and worrying that holding a limit while a child cries is uncaring.",
+      "Reversing a limit once crying starts, or relying on long explanations or memory during a meltdown—only to replay the moment afterward or feel unsure what the rule means next time.",
+      "Vague limits or unclear exceptions that force in-the-moment guesswork, or confusion between safety responses, consequences, and boundary changes.",
+      "Knowing that tantrums and crying may still happen even when you hold a steady, caring limit.",
+    ],
+    kinshipPromise:
+      "Within 14 days, create a written plan for three agreed boundaries—each with a clear definition and a response prepared in advance—without promising that tantrums or crying will stop.",
+    learningOutcomes: [
+      "Spot reversal patterns by reviewing what happened *before*, *during*, and *after* difficult moments and selecting three priority boundaries.",
+      "Define each boundary's observable limit and pre-agreed flexible edge (or \"None\") ahead of time on the **Three Boundary Decision Card**.",
+      "Prepare brief, non-lecturing sentences that acknowledge your child's feeling while stating the limit clearly.",
+      "Separate emotional acknowledgment and immediate physical safety actions from changing the agreed boundary or adding punishment.",
+      "Use the **Before, During, and After Review Checklist** to clarify wording and resume the written agreement at the next ordinary opportunity without self-blame.",
     ],
     checkoutUrl: "",
-    keyHighlights: [
-      "Toddler Sleep Course: nap drops, crib-to-bed readiness, and calm bedtime boundaries.",
-      "Pre-School Sleep Course: soothing fears, early waking, and big-kid routines.",
-      "Parenting Toddlers Course: respectful communication, co-regulation, and daily cooperation.",
-      "Potty Training Course: readiness signs, calm daytime transitions, and overnight confidence.",
-      "Bundled value designed specifically for families navigating ages 1 through 5.",
+  },
+  {
+    slug: "picky-eating-starting-solids",
+    title: "Picky Eating and Starting Solids (6 Months to 5 Years)",
+    ageRange: "6 Months–5 Years",
+    image: "/images/specialized-picky-eating.jpg",
+    altText:
+      "Picky Eating and Starting Solids (6 Months to 5 Years) — Dr. Mason Blake's Blueprint Series course cover",
+    promiseLine:
+      "By the end of one planning session, have a written rotation of ten distinct daycare lunches—each pairing a familiar food with a learning food and checked against center rules—designed to make lunch selection more manageable without guaranteeing acceptance of every food or replacing age guidance or center instructions.",
+    realityAndReassurance: [
+      "Reaching for the same few lunch combinations on busy daycare mornings and worrying that a learning food will come home untouched.",
+      "Struggling to tell whether two lunches are genuinely different when only their names, shapes, or containers change, or having a plan that takes too long to assemble before the morning clock runs out.",
+      "Uncertainty about what a daycare center allows versus general nutrition guidance, or trying to apply a one-size-fits-all meal pattern across ages 6 months to 5 years.",
+      "Treating an uneaten food as proof that the plan failed rather than neutral data for the next offer.",
     ],
-    whoItIsFor: [
-      "Parents of children aged 1 to 5 years facing bedtime resistance, big feelings, or transition milestones.",
-      "Families preparing to move out of a crib or begin calm, pressure-free potty training.",
-      "Caregivers wanting aligned guidance across sleep, daily parenting, and toilet learning.",
+    kinshipPromise:
+      "By the end of one planning session, have a written rotation of ten distinct daycare lunches—each pairing a familiar food with a learning food and checked against center rules—designed to make lunch selection more manageable without guaranteeing acceptance of every food or replacing age guidance or center instructions.",
+    learningOutcomes: [
+      "Record a lunch snapshot of recurring lunches, familiar vs. returned foods, child age, center rules, packaging needs, and realistic morning assembly time.",
+      "Separate age-related food guidance and CACFP reference standards from a daycare center's exact rules, sorting items into eligible, excluded, or uncertain.",
+      "Pair a familiar anchor food with a low-pressure learning food across a 10-row lunch rotation and audit rows so changes in shape or container don't disguise repeats.",
+      "Plan ingredients, advance vs. morning preparation tasks, and required containers ahead of time so mornings focus on assembly.",
+      "Label returned foods as *eaten*, *explored*, or *left behind* to guide narrow adjustments (repeat, change pairing, or pause), and update affected rows cleanly when center rules change.",
     ],
-    faqs: [
-      {
-        question: "Are all four courses included in the Toddler Bundle: Deal?",
-        answer:
-          "Yes. The bundle includes the Toddler Sleep Course, Pre-School Sleep Course, Parenting Toddlers Course, and Potty Training Course.",
-      },
-      {
-        question: "Can I start with one course and save the others for later?",
-        answer:
-          "Yes. Each of the four included courses is self-paced so you can start with your family's top priority today and return to the remaining courses as your child grows.",
-      },
-    ],
+    checkoutUrl: "",
   },
 ];
 

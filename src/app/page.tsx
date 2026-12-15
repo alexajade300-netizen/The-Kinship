@@ -224,8 +224,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Four Specialized Programs: 2 cols mobile & tablet, 4 cols large desktop */}
-          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 items-stretch">
+          {/* Five Specialized Programs: 2 cols mobile/tablet, 3 cols desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
             {SPECIALIZED_PROGRAMS.map((program) => (
               <SpecializedProgramCard key={program.slug} program={program} />
             ))}
