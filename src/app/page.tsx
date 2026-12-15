@@ -23,6 +23,7 @@ import {
   FileText,
   Clock,
   HeartHandshake,
+  Star,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -69,56 +70,120 @@ export default function HomePage() {
       {/* ==================================================
           SECTION 1 — HERO
           ================================================== */}
-      <section className="relative pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 overflow-hidden border-b border-[#EADFD2]">
-        {/* Restrained decorative background dots */}
-        <div 
-          className="absolute inset-0 opacity-15 bg-dots-faint pointer-events-none" 
-          aria-hidden="true" 
-        />
+      <section className="relative mt-[76px] sm:mt-[80px] overflow-hidden bg-[#B5A59A] border-b border-[#EADFD2]">
+        {/* Desktop full-bleed studio portrait background */}
+        <div className="hidden lg:block absolute inset-0">
+          <Image
+            src="/images/hero-mason-blake.jpg"
+            alt="Dr Mason Blake, paediatrician, holding a smiling baby"
+            fill
+            priority
+            quality={100}
+            sizes="100vw"
+            className="object-cover object-[72%_18%] xl:object-[68%_15%]"
+          />
+          <div
+            className="absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-[#B3A399]/90 via-[#B3A399]/50 to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
+        </div>
 
-        {/* Subtle decorative concentric ripple indicator in background */}
-        <div 
-          className="absolute -top-32 right-1/2 translate-x-1/2 w-[700px] h-[700px] rounded-full border border-[#8A1F42]/5 pointer-events-none"
-          aria-hidden="true" 
-        />
-        <div 
-          className="absolute -top-16 right-1/2 translate-x-1/2 w-[500px] h-[500px] rounded-full border border-[#8A1F42]/5 pointer-events-none"
-          aria-hidden="true" 
-        />
+        {/* Hero foreground content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:min-h-[540px] xl:min-h-[600px] lg:flex lg:items-center">
+          <div className="max-w-xl mx-auto lg:mx-0 lg:max-w-[460px] xl:max-w-[520px] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:py-16 text-center lg:text-left">
+            {/* Main Quote Headline */}
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[3.1rem] font-bold text-white leading-[1.08] tracking-tight">
+              &ldquo;I&rsquo;ve helped 100,000 babies sleep through the night&rdquo;
+            </h1>
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0E0E3] text-[#4B0C1B] text-xs font-mono font-bold tracking-widest uppercase mb-6 border border-[#8A1F42]/15">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#8A1F42]" />
-            EVIDENCE-LED PARENTING EDUCATION
+            {/* Paediatrician Attribution */}
+            <p className="mt-4 text-sm sm:text-[15px] font-medium text-[#251C1E]">
+              Dr Mason Blake, paediatrician and father of 3.
+            </p>
+
+            {/* Primary CTA */}
+            <div className="mt-6">
+              <a
+                href="#specialized-programs"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] focus:ring-2 focus:ring-[#4B0C1B] focus:outline-none"
+              >
+                View Courses
+              </a>
+            </div>
+
+            {/* Aggregate Star Rating */}
+            <div className="mt-5 flex flex-col items-center lg:items-start">
+              <div
+                className="flex items-center gap-2"
+                aria-label="Rated 4.84 out of 5 based on 795 reviews"
+              >
+                <span className="text-sm font-bold text-[#4B0C1B]">4.84</span>
+                <div className="flex items-center gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star
+                      key={idx}
+                      className="w-3.5 h-3.5 fill-[#F5B942] text-[#F5B942]"
+                    />
+                  ))}
+                </div>
+              </div>
+              <p className="mt-0.5 text-[11px] font-medium text-white/95">
+                Based on 795 reviews
+              </p>
+            </div>
           </div>
 
-          {/* Main Headline */}
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold text-[#251C1E] tracking-tight leading-[1.12] max-w-4xl mx-auto">
-            Parenthood changes. <br className="hidden sm:inline" />
-            <span className="text-[#4B0C1B]">Good guidance should grow with you.</span>
-          </h1>
+          {/* Desktop floating customer review card */}
+          <div className="hidden lg:block absolute right-8 xl:right-24 bottom-8 z-20">
+            <div className="bg-white/90 backdrop-blur-md rounded-xl p-4 sm:p-5 shadow-elevated border border-white/70 max-w-[275px]">
+              <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-3 h-3 fill-[#F5B942] text-[#F5B942]"
+                  />
+                ))}
+              </div>
+              <div className="mt-2 text-xs font-bold text-[#251C1E]">Daniel K.</div>
+              <div className="text-[10px] text-[#6E6466]">Verified customer</div>
+              <p className="mt-2 text-[11px] text-[#251C1E]/90 leading-relaxed">
+                Finally a practical sleep breakdown that actually worked without overcomplicating nights.
+              </p>
+            </div>
+          </div>
+        </div>
 
-          {/* Supporting Copy */}
-          <p className="mt-6 text-lg sm:text-xl text-[#6E6466] max-w-2xl mx-auto leading-relaxed">
-            Practical, evidence-led education for every stage of the journey — from preparing for pregnancy through the early childhood years.
-          </p>
-
-          {/* Action CTAs */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#courses"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-bold tracking-widest uppercase transition-all duration-200 bg-[#86dbff] text-[#4B0C1B] hover:bg-[#6BCFFF] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#86dbff] focus:outline-none"
-            >
-              EXPLORE THE COURSES
-            </a>
-
-            <Link
-              href="/our-approach"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all duration-200 bg-white border border-[#EADFD2] text-[#251C1E] hover:bg-[#FCF9F3] hover:border-[#8A1F42]/30 shadow-subtle active:scale-[0.98] focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
-            >
-              HOW KINSHIP WORKS
-            </Link>
+        {/* Mobile & Tablet portrait showcase + floating review card */}
+        <div className="lg:hidden relative w-full h-[330px] sm:h-[420px]">
+          <Image
+            src="/images/hero-mason-blake.jpg"
+            alt="Dr Mason Blake, paediatrician, holding a smiling baby"
+            fill
+            priority
+            quality={100}
+            sizes="100vw"
+            className="object-cover object-[76%_12%]"
+          />
+          <div className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6 z-20 max-w-[225px] sm:max-w-[265px]">
+            <div className="bg-white/92 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-elevated border border-white/70">
+              <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#F5B942] text-[#F5B942]"
+                  />
+                ))}
+              </div>
+              <div className="mt-1.5 text-[11px] sm:text-xs font-bold text-[#251C1E]">
+                Daniel K.
+              </div>
+              <div className="text-[9px] sm:text-[10px] text-[#6E6466]">
+                Verified customer
+              </div>
+              <p className="mt-1.5 text-[10px] sm:text-[11px] text-[#251C1E]/90 leading-relaxed">
+                Finally a practical sleep breakdown that actually worked without overcomplicating nights.
+              </p>
+            </div>
           </div>
         </div>
       </section>
