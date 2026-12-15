@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages = [
     "",
-    "/all-in-one-bundle",
     "/courses",
     "/our-approach",
     "/faq",

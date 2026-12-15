@@ -110,13 +110,13 @@ export default function HomePage() {
                 View Courses
               </a>
 
-              <Link
-                href="/all-in-one-bundle"
+              <a
+                href="#courses"
                 className="inline-flex items-center justify-center gap-1.5 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
               >
                 <span>All-in-One Bundle</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              </Link>
+              </a>
             </div>
 
             {/* Aggregate Star Rating */}
