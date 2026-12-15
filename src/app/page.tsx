@@ -6,6 +6,7 @@ import { SPECIALIZED_PROGRAMS } from "@/data/specializedPrograms";
 import { METHODOLOGY_STEPS, EVIDENCE_LEVELS } from "@/data/siteContent";
 import { CourseCard } from "@/components/CourseCard";
 import { SpecializedProgramCard } from "@/components/SpecializedProgramCard";
+import { AllInOneBundleCard } from "@/components/AllInOneBundleCard";
 import { EvidenceScale } from "@/components/EvidenceScale";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTASection } from "@/components/CTASection";
@@ -262,6 +263,9 @@ export default function HomePage() {
               <CourseCard key={course.slug} course={course} />
             ))}
           </div>
+
+          {/* All in One Bundle Card Below Courses */}
+          <AllInOneBundleCard />
         </div>
       </section>
 

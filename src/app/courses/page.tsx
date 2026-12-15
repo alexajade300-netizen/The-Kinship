@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { COURSES } from "@/data/courses";
 import { CourseCard } from "@/components/CourseCard";
+import { AllInOneBundleCard } from "@/components/AllInOneBundleCard";
 import { StageTimeline } from "@/components/StageTimeline";
 import { CTASection } from "@/components/CTASection";
 import { CheckCircle2, ArrowRight } from "lucide-react";
@@ -56,6 +57,7 @@ export default function CoursesPage() {
               <CourseCard key={course.slug} course={course} />
             ))}
           </div>
+          <AllInOneBundleCard />
         </div>
       </section>
 

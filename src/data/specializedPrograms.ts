@@ -1,10 +1,12 @@
+export const PAYMENT_PROCEDURE_HOOK = "[PAYMENT PROCEDURE: TO BE ATTACHED]";
+
 export interface SpecializedProgramData {
   slug: string;
   title: string;
   ageRange: string;
-  price?: string;
-  reviewsCount?: number;
-  rating?: number;
+  price: string;
+  reviewsCount: number;
+  rating: number;
   image: string;
   altText: string;
   promiseLine: string;
@@ -12,9 +14,9 @@ export interface SpecializedProgramData {
   kinshipPromise: string;
   learningOutcomes: string[];
   /**
-   * Configure the live checkout URL here when payment integration is ready.
-   * Leave empty ("") while checkout is pending so users are never routed to an incorrect destination.
+   * Payment procedure attachment hook. Replace or wire live checkout action when ready.
    */
+  paymentProcedure: string;
   checkoutUrl: string;
 }
 
@@ -23,9 +25,9 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
     slug: "little-baby-sleep-program",
     title: "Little Baby: Sleep Program",
     ageRange: "4–16 Weeks",
-    price: "Rs. 21,900 PKR",
+    price: "$37",
     reviewsCount: 181,
-    rating: 5,
+    rating: 4.9,
     image: "/images/specialized-little-baby.jpg",
     altText:
       "Little Baby: Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
@@ -46,15 +48,16 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Observe shifts in crying, body tension, and alertness across an ~5-minute guide window without treating a timer as more important than safety.",
       "Know when to repeat or change a response, when to contact a health care provider, and how to safely place a baby on their back in a clear sleep space and take a break or ask for help when frustration rises.",
     ],
+    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
   },
   {
     slug: "big-baby-sleep-program",
     title: "Big Baby: Sleep Program (Ages 4 to 8 Months)",
     ageRange: "Ages 4–8 Months",
-    price: "Rs. 21,900 PKR",
+    price: "$57",
     reviewsCount: 111,
-    rating: 5,
+    rating: 4.8,
     image: "/images/specialized-big-baby.jpg",
     altText:
       "Big Baby: Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
@@ -75,12 +78,16 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Track nightly step completion, flexible forms, and interruptions across a 14-day practice window using the **Bedtime Friction and Practice Worksheet**.",
       "Apply **One Step Revision** after spotting a recurring mismatch—changing one step or its setup while keeping the surrounding three steps steady.",
     ],
+    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
   },
   {
     slug: "screen-time-digital-parenting",
     title: "Screen Time and Digital Parenting (Ages 2 to 12)",
     ageRange: "Ages 2–12",
+    price: "$37",
+    reviewsCount: 64,
+    rating: 4.9,
     image: "/images/specialized-screen-time.jpg",
     altText:
       "Screen Time and Digital Parenting (Ages 2 to 12) — Dr. Mason Blake's Blueprint Series course cover",
@@ -101,12 +108,16 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Use a brief response that acknowledges disappointment, restates the limit, and points to prepared choices—while keeping your role contained when asked to play.",
       "Use the **Play Start Check** (*reach*, *choice*, *first step*) to adjust one feature at a time when play stalls, and refresh the routine over 14 days and as your child grows.",
     ],
+    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
   },
   {
     slug: "toddler-tantrums-positive-discipline",
     title: "Toddler Tantrums and Positive Discipline (Ages 1 to 5)",
     ageRange: "Ages 1–5",
+    price: "$67",
+    reviewsCount: 89,
+    rating: 5.0,
     image: "/images/specialized-toddler-tantrums.jpg",
     altText:
       "Toddler Tantrums and Positive Discipline (Ages 1 to 5) — Dr. Mason Blake's Blueprint Series course cover",
@@ -127,12 +138,16 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Separate emotional acknowledgment and immediate physical safety actions from changing the agreed boundary or adding punishment.",
       "Use the **Before, During, and After Review Checklist** to clarify wording and resume the written agreement at the next ordinary opportunity without self-blame.",
     ],
+    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
   },
   {
     slug: "picky-eating-starting-solids",
     title: "Picky Eating and Starting Solids (6 Months to 5 Years)",
     ageRange: "6 Months–5 Years",
+    price: "$37",
+    reviewsCount: 52,
+    rating: 4.8,
     image: "/images/specialized-picky-eating.jpg",
     altText:
       "Picky Eating and Starting Solids (6 Months to 5 Years) — Dr. Mason Blake's Blueprint Series course cover",
@@ -153,6 +168,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Plan ingredients, advance vs. morning preparation tasks, and required containers ahead of time so mornings focus on assembly.",
       "Label returned foods as *eaten*, *explored*, or *left behind* to guide narrow adjustments (repeat, change pairing, or pause), and update affected rows cleanly when center rules change.",
     ],
+    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
   },
 ];

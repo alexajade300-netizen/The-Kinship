@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { CourseData } from "@/data/courses";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 
 interface CourseCardProps {
   course: CourseData;
@@ -11,7 +11,10 @@ interface CourseCardProps {
 
 export function CourseCard({ course }: CourseCardProps) {
   return (
-    <article className="group relative bg-[#FCF9F3] rounded-xl sm:rounded-2xl border border-[#EADFD2] hover:border-[#8A1F42]/30 transition-all duration-300 hover:shadow-card flex flex-col h-full overflow-hidden">
+    <article
+      data-payment-procedure={course.paymentProcedure}
+      className="group relative bg-[#FCF9F3] rounded-xl sm:rounded-2xl border border-[#EADFD2] hover:border-[#8A1F42]/30 transition-all duration-300 hover:shadow-card flex flex-col h-full overflow-hidden"
+    >
       {/* Compact Top Artwork Container (Reduced overall card height by ~40%) */}
       <div className="relative aspect-[16/11] sm:aspect-[16/11] bg-white flex items-center justify-center p-2.5 sm:p-3 border-b border-[#EADFD2]/60 overflow-hidden">
         {/* Subtle dot accent in corner */}
@@ -58,6 +61,28 @@ export function CourseCard({ course }: CourseCardProps) {
             </Link>
           </h3>
 
+          {/* Star Rating & Reviews */}
+          <div
+            className="mt-1.5 flex items-center gap-1 sm:gap-1.5"
+            aria-label={`Rated ${course.rating.toFixed(1)} out of 5 stars, ${course.reviewsCount} reviews`}
+          >
+            <span className="text-[10px] sm:text-xs font-bold text-[#4B0C1B]">
+              {course.rating.toFixed(1)}
+            </span>
+            <div className="flex items-center gap-0.5" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <Star
+                  key={idx}
+                  className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-[#E5A93B] text-[#E5A93B]"
+                />
+              ))}
+            </div>
+            <span className="text-[10px] sm:text-xs font-medium text-[#6E6466]">
+              ({course.reviewsCount}
+              <span className="hidden sm:inline"> reviews</span>)
+            </span>
+          </div>
+
           {/* Mobile-only compact curriculum badge */}
           <div className="sm:hidden mt-1.5 text-[10px] font-medium text-[#6E6466] flex items-center gap-1.5">
             <span>{course.phaseCount} Phases</span>
@@ -88,24 +113,30 @@ export function CourseCard({ course }: CourseCardProps) {
         </div>
 
         {/* Compact Price & Action Button */}
-        <div className="mt-2.5 pt-2 sm:mt-3.5 sm:pt-2.5 border-t border-[#EADFD2]/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 relative z-10">
-          <div className="flex items-baseline sm:block gap-1">
-            <div className="text-xs sm:text-base font-serif font-bold text-[#4B0C1B] leading-none">
-              ${course.priceNum || 99}
+        <div className="mt-2.5 pt-2 sm:mt-3.5 sm:pt-2.5 border-t border-[#EADFD2]/70 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
+            <div className="flex items-baseline sm:block gap-1">
+              <div className="text-xs sm:text-base font-serif font-bold text-[#4B0C1B] leading-none">
+                ${course.priceNum || 99}
+              </div>
+              <div className="text-[8px] sm:text-[10px] text-[#6E6466] uppercase tracking-wider">
+                One-time
+              </div>
             </div>
-            <div className="text-[8px] sm:text-[10px] text-[#6E6466] uppercase tracking-wider">
-              One-time
-            </div>
+
+            <Link
+              href={`/courses/${course.slug}`}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] group-hover:bg-[#8A1F42] transition-colors shadow-sm whitespace-nowrap focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
+            >
+              <span>Explore Course</span>
+              <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
 
-          <Link
-            href={`/courses/${course.slug}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] group-hover:bg-[#8A1F42] transition-colors shadow-sm focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
-          >
-            <span className="sm:hidden">Explore</span>
-            <span className="hidden sm:inline">Explore Course</span>
-            <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
+          {/* Clean Payment Procedure Hook Slot */}
+          <div className="mt-2 pt-1.5 border-t border-dashed border-[#EADFD2] text-[8px] sm:text-[9px] font-mono text-[#6E6466] tracking-wider uppercase truncate">
+            {course.paymentProcedure}
+          </div>
         </div>
       </div>
     </article>

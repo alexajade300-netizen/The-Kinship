@@ -14,6 +14,9 @@ export interface CourseData {
   shortDescription: string;
   price: string;
   priceNum: number;
+  rating: number;
+  reviewsCount: number;
+  paymentProcedure: string;
   image: string;
   cardImage: string;
   altText: string;
@@ -49,6 +52,9 @@ export const COURSES: CourseData[] = [
     shortDescription: "A 90-day plan to help both partners prepare for conception.",
     price: "$99 · One-time",
     priceNum: 99,
+    rating: 4.9,
+    reviewsCount: 47,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-1-pre-conception.png",
     cardImage: "/images/course-1-card.png",
     altText: "KINSHIP Pre-Conception course artwork depicting expanding wave and circular focal point",
@@ -185,8 +191,11 @@ export const COURSES: CourseData[] = [
     title: "Pregnancy — The 40 Weeks",
     tagline: "A 40-week plan to help both partners navigate pregnancy with confidence.",
     shortDescription: "A 40-week plan to help both partners navigate pregnancy with confidence.",
-    price: "$99 · One-time",
-    priceNum: 99,
+    price: "$87 · One-time",
+    priceNum: 87,
+    rating: 5.0,
+    reviewsCount: 134,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-2-pregnancy.png",
     cardImage: "/images/course-2-card.png",
     altText: "KINSHIP Pregnancy course artwork showing concentric radial arc and continuing trajectory",
@@ -325,6 +334,9 @@ export const COURSES: CourseData[] = [
     shortDescription: "A 12-week plan to help both parents navigate newborn life with confidence.",
     price: "$99 · One-time",
     priceNum: 99,
+    rating: 4.9,
+    reviewsCount: 143,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-3-newborn.png",
     cardImage: "/images/course-3-card.png",
     altText: "KINSHIP Newborn course artwork featuring delicate sprout emerging from circular root signal",
@@ -463,8 +475,11 @@ export const COURSES: CourseData[] = [
     title: "Infant — 3–12 Months",
     tagline: "A practical plan to help parents navigate their baby's first year with confidence.",
     shortDescription: "A practical plan to help parents navigate their baby's first year with confidence.",
-    price: "$99 · One-time",
-    priceNum: 99,
+    price: "$87 · One-time",
+    priceNum: 87,
+    rating: 4.8,
+    reviewsCount: 96,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-4-infant.png",
     cardImage: "/images/course-4-card.png",
     altText: "KINSHIP Infant course artwork showing growing stem with five balanced leaves",
@@ -630,6 +645,9 @@ export const COURSES: CourseData[] = [
     shortDescription: "A practical plan to help parents navigate the toddler years with confidence.",
     price: "$79 · One-time",
     priceNum: 79,
+    rating: 4.9,
+    reviewsCount: 73,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-5-toddler.png",
     cardImage: "/images/course-5-card.png",
     altText: "KINSHIP Toddler course artwork showing rooted sapling with branching leaf clusters",
@@ -795,6 +813,9 @@ export const COURSES: CourseData[] = [
     shortDescription: "Help your child build the skills they'll carry into school and beyond.",
     price: "$79 · One-time",
     priceNum: 79,
+    rating: 4.8,
+    reviewsCount: 38,
+    paymentProcedure: "[PAYMENT PROCEDURE: TO BE ATTACHED]",
     image: "/images/course-6-early-childhood.png",
     cardImage: "/images/course-6-card.png",
     altText: "KINSHIP Early Childhood course artwork showing mature botanical plant with blossom clusters",

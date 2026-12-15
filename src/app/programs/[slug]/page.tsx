@@ -133,7 +133,7 @@ export default function SpecializedProgramPage({ params }: Props) {
                     ))}
                   </div>
                   <span className="text-sm font-medium text-[#6E6466]">
-                    5.0 ({program.reviewsCount} parent reviews)
+                    {(program.rating || 5).toFixed(1)} ({program.reviewsCount} parent reviews)
                   </span>
                 </div>
               )}
@@ -172,13 +172,16 @@ export default function SpecializedProgramPage({ params }: Props) {
                       <ExternalLink className="w-4 h-4 opacity-80" />
                     </a>
                   ) : (
-                    <div className="rounded-2xl bg-[#FCF9F3] border border-[#EADFD2] px-5 py-3.5 text-left">
+                    <div
+                      data-payment-procedure={program.paymentProcedure}
+                      className="rounded-2xl bg-[#FCF9F3] border border-[#EADFD2] px-5 py-3.5 text-left"
+                    >
                       <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#8A1F42]">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>Direct Checkout Pending</span>
+                        <span>{program.paymentProcedure}</span>
                       </div>
                       <p className="text-xs text-[#6E6466] mt-1 leading-relaxed">
-                        Online checkout for this program is not linked yet. Enrollment links can be configured cleanly in product settings.
+                        Online checkout for this course will attach directly here once the payment procedure is finalized.
                       </p>
                     </div>
                   )}
@@ -367,9 +370,9 @@ export default function SpecializedProgramPage({ params }: Props) {
                   </p>
                 </div>
                 <div className="mt-4 pt-3 border-t border-[#EADFD2]/60 flex items-center justify-between text-xs font-semibold text-[#4B0C1B]">
-                  <span>{item.price || "Learn More"}</span>
+                  <span>{item.price}</span>
                   <span className="inline-flex items-center gap-1">
-                    Open Guide
+                    Explore Course
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>

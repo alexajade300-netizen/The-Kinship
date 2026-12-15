@@ -90,7 +90,9 @@ function runFileVerification() {
     }
 
     // Verify CTA wording
-    const expectedPrice = (c.name === 'Toddler' || c.name === 'Early Childhood') ? 79 : 99;
+    let expectedPrice = 99;
+    if (c.name === 'Toddler' || c.name === 'Early Childhood') expectedPrice = 79;
+    if (c.name === 'Pregnancy' || c.name === 'Infant') expectedPrice = 87;
     const expectedCta = `GET INSTANT ACCESS — $${expectedPrice}`;
     if (content.includes(expectedCta)) {
       console.log(`[PASS] ${c.name} contains exact CTA: "${expectedCta}"`);
