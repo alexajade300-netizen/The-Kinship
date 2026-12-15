@@ -6,7 +6,6 @@ import { SPECIALIZED_PROGRAMS } from "@/data/specializedPrograms";
 import { METHODOLOGY_STEPS, EVIDENCE_LEVELS } from "@/data/siteContent";
 import { CourseCard } from "@/components/CourseCard";
 import { SpecializedProgramCard } from "@/components/SpecializedProgramCard";
-import { StageTimeline } from "@/components/StageTimeline";
 import { EvidenceScale } from "@/components/EvidenceScale";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTASection } from "@/components/CTASection";
@@ -125,30 +124,7 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================
-          SECTION 2 — ONE JOURNEY
-          ================================================== */}
-      <section className="py-20 lg:py-24 bg-[#FCF9F3] border-b border-[#EADFD2]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42] mb-3">
-              THE COMPLETE ROADMAP
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#251C1E] leading-tight">
-              One journey. <br />
-              Six important stages.
-            </h2>
-            <p className="mt-4 text-base text-[#6E6466] leading-relaxed">
-              Every stage brings different questions. KINSHIP gives you a clear place to start, practical tools to use, and evidence-led guidance designed around the stage your family is actually in.
-            </p>
-          </div>
-
-          {/* Horizontally & Vertically Progressive Progression */}
-          <StageTimeline />
-        </div>
-      </section>
-
-      {/* ==================================================
-          SECTION 3A — FIRST COLLECTION: SPECIALIZED PROGRAMS
+          SECTION 2A — FIRST COLLECTION: SPECIALIZED PROGRAMS
           ================================================== */}
       <section
         id="specialized-programs"
