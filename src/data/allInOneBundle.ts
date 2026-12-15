@@ -30,8 +30,7 @@ export function getAllInOneBundleData(): AllInOneBundleData {
       "Get all six stage-based KINSHIP programs—from Pre-Conception through Early Childhood—in one complete, self-paced family library.",
     rating: 4.9,
     reviewsCount: 118,
-    checkoutUrl:
-      "https://whop.com/the-kinship/all-in-one-bundle-all-six-stage-based-courses/",
+    checkoutUrl: "https://whop.com/checkout/plan_0Ge4xJrpiAxxQ",
     courses: COURSES,
     totalPhases: COURSES.reduce((sum, c) => sum + c.phaseCount, 0),
     totalModules: COURSES.reduce((sum, c) => sum + c.moduleCount, 0),
