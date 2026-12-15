@@ -2,8 +2,10 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { COURSES } from "@/data/courses";
+import { SPECIALIZED_PROGRAMS } from "@/data/specializedPrograms";
 import { METHODOLOGY_STEPS, EVIDENCE_LEVELS } from "@/data/siteContent";
 import { CourseCard } from "@/components/CourseCard";
+import { SpecializedProgramCard } from "@/components/SpecializedProgramCard";
 import { StageTimeline } from "@/components/StageTimeline";
 import { EvidenceScale } from "@/components/EvidenceScale";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -146,24 +148,56 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================
-          SECTION 3 — COURSE COLLECTION
+          SECTION 3A — FIRST COLLECTION: SPECIALIZED PROGRAMS
           ================================================== */}
-      <section id="courses" className="py-20 lg:py-28 bg-[#F8F2E8] border-b border-[#EADFD2]">
+      <section
+        id="specialized-programs"
+        className="scroll-mt-20 py-20 lg:py-24 bg-white border-b border-[#EADFD2]"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42]">
-              CURRICULUM CATALOG
+              SPECIALIZED PROGRAMS
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#251C1E]">
-              Find the guidance for where you are now.
+              Better sleep. More confident early years.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#6E6466] leading-relaxed">
-              Start with your current stage. Each KINSHIP course is designed as a complete, practical learning experience you can move through at your own pace.
+              Explore focused guidance for baby sleep and toddler development, with specialized programs designed around the challenges families face in the early years.
             </p>
           </div>
 
-          {/* Six Course Cards in Chronological Order: 2-column x 3-row grid on mobile, 3-column on desktop */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8 items-stretch">
+          {/* Four Specialized Programs: 1 col small mobile, 2 cols wide mobile/tablet, 4 cols large desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+            {SPECIALIZED_PROGRAMS.map((program) => (
+              <SpecializedProgramCard key={program.slug} program={program} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================================================
+          SECTION 3B — SECOND COLLECTION: ORIGINAL SIX COURSES
+          ================================================== */}
+      <section
+        id="courses"
+        className="scroll-mt-20 py-20 lg:py-28 bg-[#F8F2E8] border-b border-[#EADFD2]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42]">
+              THE PARENTING JOURNEY
+            </span>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#251C1E]">
+              Guidance for every stage of growing a family.
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#6E6466] leading-relaxed">
+              From preparing for conception to navigating early childhood, explore six educational programs designed to support your family&apos;s journey.
+            </p>
+          </div>
+
+          {/* Six Original Stage-Based Courses: 1 col mobile, 2 cols tablet, 3 cols desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch">
             {COURSES.map((course) => (
               <CourseCard key={course.slug} course={course} />
             ))}
