@@ -6,7 +6,6 @@ import { ArrowRight, ExternalLink, Star } from "lucide-react";
 
 export function AllInOneBundleCard() {
   const bundle = getAllInOneBundleData();
-  const hasCheckoutUrl = Boolean(bundle.checkoutUrl.trim());
 
   const buyNowClassName =
     "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] transition-colors shadow-sm whitespace-nowrap focus:ring-2 focus:ring-[#8A1F42] focus:outline-none";
@@ -119,26 +118,15 @@ export function AllInOneBundleCard() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
-                {hasCheckoutUrl ? (
-                  <a
-                    href={bundle.checkoutUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buyNowClassName}
-                  >
-                    <span>Buy Now</span>
-                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
-                  </a>
-                ) : (
-                  <Link
-                    href="/all-in-one-bundle"
-                    data-checkout-url="[ATTACH ALL IN ONE BUNDLE WHOP CHECKOUT URL]"
-                    className={buyNowClassName}
-                  >
-                    <span>Buy Now</span>
-                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
-                  </Link>
-                )}
+                <a
+                  href={bundle.checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buyNowClassName}
+                >
+                  <span>Buy Now</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-85" />
+                </a>
 
                 <Link
                   href="/all-in-one-bundle"

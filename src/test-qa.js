@@ -170,6 +170,15 @@ function runFileVerification() {
     console.log('[PASS] All [PAYMENT PROCEDURE: TO BE ATTACHED] placeholders removed.');
   }
 
+  const bundleUrl = 'https://whop.com/the-kinship/all-in-one-bundle-all-six-stage-based-courses/';
+  const bundleHtml = fs.readFileSync(path.join(appServerDir, 'all-in-one-bundle.html'), 'utf8');
+  if (homeContent.includes(bundleUrl) && bundleHtml.includes(bundleUrl) && !bundleHtml.includes('EXPLORE INCLUDED COURSES')) {
+    console.log(`[PASS] All in One Bundle Buy Now links wired cleanly to ${bundleUrl}`);
+  } else {
+    console.error('[FAIL] All in One Bundle Buy Now URL or label check failed');
+    failures++;
+  }
+
   // 4. Verify Image Assets Exist
   console.log('\n--- VERIFYING PUBLIC IMAGE ASSETS ---');
   const imageAssets = [

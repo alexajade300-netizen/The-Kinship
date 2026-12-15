@@ -25,7 +25,6 @@ export const metadata: Metadata = {
 
 export default function AllInOneBundlePage() {
   const bundle = getAllInOneBundleData();
-  const hasCheckoutUrl = Boolean(bundle.checkoutUrl.trim());
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -133,25 +132,15 @@ export default function AllInOneBundlePage() {
                 </div>
 
                 <div className="flex-1 sm:max-w-sm">
-                  {hasCheckoutUrl ? (
-                    <a
-                      href={bundle.checkoutUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg"
-                    >
-                      <span>GET COMPLETE BUNDLE</span>
-                      <ExternalLink className="w-4 h-4 opacity-80" />
-                    </a>
-                  ) : (
-                    <a
-                      href="#included-courses"
-                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg"
-                    >
-                      <span>EXPLORE INCLUDED COURSES</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                  )}
+                  <a
+                    href={bundle.checkoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
+                  >
+                    <span>Buy Now</span>
+                    <ExternalLink className="w-4 h-4 opacity-80" />
+                  </a>
                 </div>
               </div>
 
