@@ -39,8 +39,8 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
     reviewsCount: 181,
     rating: 5,
     labels: [],
-    image: "/images/specialized-little-baby.png",
-    altText: "Little Baby: Sleep Program — baby in mustard romper resting on cream blanket",
+    image: "/images/specialized-little-baby.jpg",
+    altText: "Little Baby Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
     tagline:
       "Calm, responsive sleep foundations tailored to the rapidly changing 4–16 week window.",
     shortDescription:
@@ -81,9 +81,9 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
     price: "Rs. 21,900 PKR",
     reviewsCount: 111,
     rating: 5,
-    labels: [{ text: "FREE GIFT", variant: "free-gift" }],
-    image: "/images/specialized-big-baby.png",
-    altText: "Big Baby: Sleep Program — baby in soft blue onesie on textured cream rug with wooden toys",
+    labels: [],
+    image: "/images/specialized-big-baby.jpg",
+    altText: "Big Baby Sleep Program — Dr. Mason Blake's Blueprint Series course cover",
     tagline:
       "Steady, practical guidance through the 4-month sleep maturation, nap transitions, and rolling milestones.",
     shortDescription:
@@ -97,7 +97,6 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Supporting babies through rolling, sitting, and early separation awareness.",
       "Balancing solids introduction, milk feeds, and overnight rest.",
       "Step-by-step gentle settling options tailored to your family's comfort level.",
-      "Includes complimentary bonus guide included with the program (FREE GIFT).",
     ],
     whoItIsFor: [
       "Parents of babies aged 4 to 8 months experiencing frequent night wakings or short naps.",
@@ -111,9 +110,9 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
           "Short naps are common around 4–5 months as sleep cycles mature. The program explains why they happen and offers practical strategies for timing, environment, and nap lengthening.",
       },
       {
-        question: "What is included with the Free Gift label?",
+        question: "How can I apply this alongside daytime routines?",
         answer:
-          "The Big Baby: Sleep Program includes a complimentary companion sleep guide alongside the core 4–8 month curriculum.",
+          "Each module offers clear age-appropriate timing guides and calm settling steps designed to fit flexibly into everyday family schedules.",
       },
     ],
   },

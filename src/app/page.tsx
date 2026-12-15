@@ -89,16 +89,16 @@ export default function HomePage() {
         </div>
 
         {/* Hero foreground content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:min-h-[540px] xl:min-h-[600px] lg:flex lg:items-center">
-          <div className="max-w-xl mx-auto lg:mx-0 lg:max-w-[460px] xl:max-w-[520px] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:py-16 text-center lg:text-left">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 lg:min-h-[540px] xl:min-h-[600px] lg:flex lg:items-center">
+          <div className="max-w-xl lg:mx-0 lg:max-w-[460px] xl:max-w-[520px] pt-8 pb-4 sm:pt-12 sm:pb-6 lg:py-16 text-left">
             {/* Main Quote Headline */}
-            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[3.1rem] font-bold text-white leading-[1.08] tracking-tight">
+            <h1 className="font-sans text-[2rem] sm:text-4xl lg:text-[2.65rem] xl:text-[3.1rem] font-bold text-white leading-[1.08] tracking-tight">
               &ldquo;I&rsquo;ve helped 100,000 babies sleep through the night&rdquo;
             </h1>
 
             {/* Paediatrician Attribution */}
             <p className="mt-4 text-sm sm:text-[15px] font-medium text-[#251C1E]">
-              Dr Mason Blake, paediatrician and father of 3.
+              Dr Mason Blake, paediatrician and father of 7.
             </p>
 
             {/* Primary CTA */}
@@ -112,7 +112,7 @@ export default function HomePage() {
             </div>
 
             {/* Aggregate Star Rating */}
-            <div className="mt-5 flex flex-col items-center lg:items-start">
+            <div className="mt-5 flex flex-col items-start">
               <div
                 className="flex items-center gap-2"
                 aria-label="Rated 4.84 out of 5 based on 795 reviews"
@@ -154,18 +154,26 @@ export default function HomePage() {
         </div>
 
         {/* Mobile & Tablet portrait showcase + floating review card */}
-        <div className="lg:hidden relative w-full h-[330px] sm:h-[420px]">
-          <Image
-            src="/images/hero-mason-blake.jpg"
-            alt="Dr Mason Blake, paediatrician, holding a smiling baby"
-            fill
-            priority
-            quality={100}
-            sizes="100vw"
-            className="object-cover object-[76%_12%]"
-          />
-          <div className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6 z-20 max-w-[225px] sm:max-w-[265px]">
-            <div className="bg-white/95 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-elevated border border-white/80">
+        <div className="lg:hidden relative -mt-6 sm:-mt-8 w-full h-[360px] sm:h-[450px]">
+          <div
+            className="relative w-full h-full"
+            style={{
+              maskImage: "linear-gradient(to bottom, transparent 0%, black 18%)",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%)",
+            }}
+          >
+            <Image
+              src="/images/hero-mason-blake.jpg"
+              alt="Dr Mason Blake, paediatrician, holding a smiling baby"
+              fill
+              priority
+              quality={100}
+              sizes="100vw"
+              className="object-cover object-[76%_12%]"
+            />
+          </div>
+          <div className="absolute left-4 bottom-4 sm:left-6 sm:bottom-6 z-20 max-w-[235px] sm:max-w-[270px]">
+            <div className="bg-white/90 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-elevated border border-white/75">
               <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
@@ -208,8 +216,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Four Specialized Programs: 1 col small mobile, 2 cols wide mobile/tablet, 4 cols large desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+          {/* Four Specialized Programs: 2 cols mobile & tablet, 4 cols large desktop */}
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 items-stretch">
             {SPECIALIZED_PROGRAMS.map((program) => (
               <SpecializedProgramCard key={program.slug} program={program} />
             ))}
@@ -237,8 +245,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Six Original Stage-Based Courses: 1 col mobile, 2 cols tablet, 3 cols desktop */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch">
+          {/* Six Original Stage-Based Courses: 2 cols mobile/tablet, 3 cols desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
             {COURSES.map((course) => (
               <CourseCard key={course.slug} course={course} />
             ))}

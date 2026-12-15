@@ -50,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const program = getSpecializedProgramBySlug(params.slug);
   if (!program) return {};
 
+  const isPortraitCover = program.image.endsWith(".jpg");
+
   return {
     title: program.title,
     description: program.tagline,
@@ -59,8 +61,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: program.image,
-          width: 475,
-          height: 377,
+          width: isPortraitCover ? 768 : 475,
+          height: isPortraitCover ? 1024 : 377,
           alt: program.altText,
         },
       ],
@@ -225,14 +227,18 @@ export default function SpecializedProgramPage({ params }: Props) {
                   <span>AGE {program.ageRange.toUpperCase()}</span>
                 </div>
 
-                <div className="relative aspect-[5/4] w-full rounded-xl overflow-hidden bg-[#FCF9F3]">
+                <div
+                  className={`relative w-full rounded-xl overflow-hidden bg-[#FCF9F3] ${
+                    program.image.endsWith(".jpg") ? "aspect-[3/4]" : "aspect-[5/4]"
+                  }`}
+                >
                   <Image
                     src={program.image}
                     alt={program.altText}
                     fill
                     sizes="(max-width: 1024px) 90vw, 450px"
                     quality={100}
-                    className="object-cover"
+                    className="object-contain"
                     priority
                   />
                 </div>
