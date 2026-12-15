@@ -1,5 +1,4 @@
 import { COURSES, CourseData } from "@/data/courses";
-import { PAYMENT_PROCEDURE_HOOK } from "@/data/specializedPrograms";
 
 export interface AllInOneBundleData {
   slug: string;
@@ -8,7 +7,6 @@ export interface AllInOneBundleData {
   description: string;
   rating: number;
   reviewsCount: number;
-  paymentProcedure: string;
   checkoutUrl: string;
   courses: CourseData[];
   totalPhases: number;
@@ -26,7 +24,6 @@ export function getAllInOneBundleData(): AllInOneBundleData {
       "Get all six stage-based KINSHIP programs—from Pre-Conception through Early Childhood—in one complete, self-paced family library.",
     rating: 4.9,
     reviewsCount: 118,
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
     checkoutUrl: "",
     courses: COURSES,
     totalPhases: COURSES.reduce((sum, c) => sum + c.phaseCount, 0),

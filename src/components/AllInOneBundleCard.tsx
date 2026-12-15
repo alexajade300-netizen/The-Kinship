@@ -8,10 +8,7 @@ export function AllInOneBundleCard() {
   const bundle = getAllInOneBundleData();
 
   return (
-    <article
-      data-payment-procedure={bundle.paymentProcedure}
-      className="group relative mt-8 sm:mt-10 bg-[#FCF9F3] rounded-2xl border border-[#EADFD2] hover:border-[#8A1F42]/35 transition-all duration-300 shadow-subtle hover:shadow-card overflow-hidden"
-    >
+    <article className="group relative mt-8 sm:mt-10 bg-[#FCF9F3] rounded-2xl border border-[#EADFD2] hover:border-[#8A1F42]/35 transition-all duration-300 shadow-subtle hover:shadow-card overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Left Visual: 6-Stage Course Cover Mosaic */}
         <div className="lg:col-span-5 bg-white border-b lg:border-b-0 lg:border-r border-[#EADFD2]/70 p-4 sm:p-6 flex items-center justify-center">
@@ -113,11 +110,6 @@ export function AllInOneBundleCard() {
                 <span>Explore Course</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
-            </div>
-
-            {/* Clean Payment Procedure Hook Slot */}
-            <div className="mt-3 pt-2 border-t border-dashed border-[#EADFD2] text-[10px] font-mono text-[#6E6466] tracking-wider uppercase">
-              {bundle.paymentProcedure}
             </div>
           </div>
         </div>

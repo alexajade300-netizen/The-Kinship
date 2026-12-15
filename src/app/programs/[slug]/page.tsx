@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Clock,
   ExternalLink,
   ShieldCheck,
   Sparkles,
@@ -64,7 +63,6 @@ export default function SpecializedProgramPage({ params }: Props) {
   const otherPrograms = SPECIALIZED_PROGRAMS.filter(
     (item) => item.slug !== program.slug
   );
-  const hasCheckoutUrl = Boolean(program.checkoutUrl?.trim());
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -157,34 +155,15 @@ export default function SpecializedProgramPage({ params }: Props) {
                 )}
 
                 <div className="flex-1 sm:max-w-sm">
-                  {hasCheckoutUrl ? (
-                    <a
-                      href={program.checkoutUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
-                    >
-                      <span>
-                        {program.price
-                          ? `GET INSTANT ACCESS — ${program.price}`
-                          : "GET INSTANT ACCESS"}
-                      </span>
-                      <ExternalLink className="w-4 h-4 opacity-80" />
-                    </a>
-                  ) : (
-                    <div
-                      data-payment-procedure={program.paymentProcedure}
-                      className="rounded-2xl bg-[#FCF9F3] border border-[#EADFD2] px-5 py-3.5 text-left"
-                    >
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#8A1F42]">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{program.paymentProcedure}</span>
-                      </div>
-                      <p className="text-xs text-[#6E6466] mt-1 leading-relaxed">
-                        Online checkout for this course will attach directly here once the payment procedure is finalized.
-                      </p>
-                    </div>
-                  )}
+                  <a
+                    href={program.checkoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
+                  >
+                    <span>GET INSTANT ACCESS — {program.price}</span>
+                    <ExternalLink className="w-4 h-4 opacity-80" />
+                  </a>
                 </div>
               </div>
 

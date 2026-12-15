@@ -102,16 +102,73 @@ function runFileVerification() {
     }
   }
 
-  // 3. Verify Homepage Course Cards DO NOT link directly to Whop
-  console.log('\n--- VERIFYING HOMEPAGE LINKS DO NOT DIRECTLY LINK TO WHOP ---');
+  // 3. Verify Homepage Buy Now Checkout URLs & Zero Payment Placeholders
+  console.log('\n--- VERIFYING HOMEPAGE BUY NOW CHECKOUT LINKS & PLACEHOLDER REMOVAL ---');
   const homeContent = fs.readFileSync(path.join(appServerDir, 'index.html'), 'utf8');
   for (const c of expectedCheckouts) {
     if (homeContent.includes(c.expectedUrl)) {
-      console.error(`[FAIL] Homepage should not link directly to checkout for ${c.name}`);
+      console.log(`[PASS] Homepage includes Buy Now Whop URL for ${c.name}: ${c.expectedUrl}`);
+    } else {
+      console.error(`[FAIL] Homepage missing Buy Now Whop URL for ${c.name}: ${c.expectedUrl}`);
       failures++;
     }
   }
-  console.log('[PASS] Homepage course cards navigate to internal course pages, not Whop checkout directly.');
+
+  const expectedSpecializedCheckouts = [
+    {
+      file: 'programs/little-baby-sleep-program.html',
+      name: 'Little Baby: Sleep Program',
+      expectedUrl: 'https://whop.com/checkout/plan_rerP9USMEmihK',
+      expectedPrice: '$37',
+    },
+    {
+      file: 'programs/big-baby-sleep-program.html',
+      name: 'Big Baby: Sleep Program',
+      expectedUrl: 'https://whop.com/checkout/plan_wMll4GqVcsKT3',
+      expectedPrice: '$57',
+    },
+    {
+      file: 'programs/screen-time-digital-parenting.html',
+      name: 'Screen Time and Digital Parenting',
+      expectedUrl: 'https://whop.com/checkout/plan_gJrKa8ttPHYuL',
+      expectedPrice: '$37',
+    },
+    {
+      file: 'programs/toddler-tantrums-positive-discipline.html',
+      name: 'Toddler Tantrums and Positive Discipline',
+      expectedUrl: 'https://whop.com/checkout/plan_UllHGvwxTK5sO',
+      expectedPrice: '$67',
+    },
+    {
+      file: 'programs/picky-eating-starting-solids.html',
+      name: 'Picky Eating and Starting Solids',
+      expectedUrl: 'https://whop.com/checkout/plan_VW6cxe9fqk4ZI',
+      expectedPrice: '$37',
+    },
+  ];
+
+  for (const s of expectedSpecializedCheckouts) {
+    if (homeContent.includes(s.expectedUrl)) {
+      console.log(`[PASS] Homepage includes Buy Now Whop URL for ${s.name}: ${s.expectedUrl}`);
+    } else {
+      console.error(`[FAIL] Homepage missing Buy Now Whop URL for ${s.name}`);
+      failures++;
+    }
+    const detailHtml = fs.readFileSync(path.join(appServerDir, s.file), 'utf8');
+    if (detailHtml.includes(s.expectedUrl) && detailHtml.includes(s.expectedPrice)) {
+      console.log(`[PASS] ${s.name} detail page contains ${s.expectedPrice} and ${s.expectedUrl}`);
+    } else {
+      console.error(`[FAIL] ${s.name} detail page missing expected price or URL`);
+      failures++;
+    }
+  }
+
+  if (homeContent.toLowerCase().includes('payment procedure') || homeContent.toLowerCase().includes('to be attached')) {
+    console.error('[FAIL] Homepage still contains PAYMENT PROCEDURE placeholder text');
+    failures++;
+  } else {
+    console.log('[PASS] All [PAYMENT PROCEDURE: TO BE ATTACHED] placeholders removed.');
+  }
 
   // 4. Verify Image Assets Exist
   console.log('\n--- VERIFYING PUBLIC IMAGE ASSETS ---');

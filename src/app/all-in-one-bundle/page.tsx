@@ -10,7 +10,6 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Clock,
   ExternalLink,
   Layers,
   ShieldCheck,
@@ -142,18 +141,13 @@ export default function AllInOneBundlePage() {
                       <ExternalLink className="w-4 h-4 opacity-80" />
                     </a>
                   ) : (
-                    <div
-                      data-payment-procedure={bundle.paymentProcedure}
-                      className="rounded-2xl bg-[#FCF9F3] border border-[#EADFD2] px-5 py-3.5 text-left"
+                    <a
+                      href="#included-courses"
+                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg"
                     >
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#8A1F42]">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{bundle.paymentProcedure}</span>
-                      </div>
-                      <p className="text-xs text-[#6E6466] mt-1 leading-relaxed">
-                        Bundle checkout will attach directly here once the payment procedure is finalized.
-                      </p>
-                    </div>
+                      <span>EXPLORE INCLUDED COURSES</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
                   )}
                 </div>
               </div>
@@ -212,7 +206,7 @@ export default function AllInOneBundlePage() {
       </section>
 
       {/* Included 6 Courses */}
-      <section className="py-20 bg-[#FCF9F3] border-b border-[#EADFD2]">
+      <section id="included-courses" className="scroll-mt-24 py-20 bg-[#FCF9F3] border-b border-[#EADFD2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42]">
@@ -256,17 +250,28 @@ export default function AllInOneBundlePage() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#EADFD2]/60 flex items-center justify-between">
-                  <span className="text-[11px] font-medium text-[#6E6466]">
+                <div className="mt-4 pt-3 border-t border-[#EADFD2]/60 space-y-2.5">
+                  <div className="text-[11px] font-medium text-[#6E6466]">
                     {course.phaseCount} Phases &middot; {course.moduleCount} Modules
-                  </span>
-                  <Link
-                    href={`/courses/${course.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#4B0C1B] hover:text-[#8A1F42]"
-                  >
-                    <span>Explore Course</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <a
+                      href={course.checkoutUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] transition-colors shadow-sm"
+                    >
+                      <span>Buy Now</span>
+                      <ExternalLink className="w-3 h-3 opacity-85" />
+                    </a>
+                    <Link
+                      href={`/courses/${course.slug}`}
+                      className="w-full sm:flex-1 inline-flex items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-3 py-2 rounded-full bg-[#FCF9F3] border border-[#EADFD2] text-[#4B0C1B] hover:bg-[#F0E0E3]/60 transition-colors"
+                    >
+                      <span>Explore Course</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

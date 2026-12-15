@@ -1,5 +1,3 @@
-export const PAYMENT_PROCEDURE_HOOK = "[PAYMENT PROCEDURE: TO BE ATTACHED]";
-
 export interface SpecializedProgramData {
   slug: string;
   title: string;
@@ -13,10 +11,6 @@ export interface SpecializedProgramData {
   realityAndReassurance: string[];
   kinshipPromise: string;
   learningOutcomes: string[];
-  /**
-   * Payment procedure attachment hook. Replace or wire live checkout action when ready.
-   */
-  paymentProcedure: string;
   checkoutUrl: string;
 }
 
@@ -48,8 +42,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Observe shifts in crying, body tension, and alertness across an ~5-minute guide window without treating a timer as more important than safety.",
       "Know when to repeat or change a response, when to contact a health care provider, and how to safely place a baby on their back in a clear sleep space and take a break or ask for help when frustration rises.",
     ],
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
-    checkoutUrl: "",
+    checkoutUrl: "https://whop.com/checkout/plan_rerP9USMEmihK",
   },
   {
     slug: "big-baby-sleep-program",
@@ -78,8 +71,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Track nightly step completion, flexible forms, and interruptions across a 14-day practice window using the **Bedtime Friction and Practice Worksheet**.",
       "Apply **One Step Revision** after spotting a recurring mismatch—changing one step or its setup while keeping the surrounding three steps steady.",
     ],
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
-    checkoutUrl: "",
+    checkoutUrl: "https://whop.com/checkout/plan_wMll4GqVcsKT3",
   },
   {
     slug: "screen-time-digital-parenting",
@@ -108,8 +100,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Use a brief response that acknowledges disappointment, restates the limit, and points to prepared choices—while keeping your role contained when asked to play.",
       "Use the **Play Start Check** (*reach*, *choice*, *first step*) to adjust one feature at a time when play stalls, and refresh the routine over 14 days and as your child grows.",
     ],
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
-    checkoutUrl: "",
+    checkoutUrl: "https://whop.com/checkout/plan_gJrKa8ttPHYuL",
   },
   {
     slug: "toddler-tantrums-positive-discipline",
@@ -138,8 +129,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Separate emotional acknowledgment and immediate physical safety actions from changing the agreed boundary or adding punishment.",
       "Use the **Before, During, and After Review Checklist** to clarify wording and resume the written agreement at the next ordinary opportunity without self-blame.",
     ],
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
-    checkoutUrl: "",
+    checkoutUrl: "https://whop.com/checkout/plan_UllHGvwxTK5sO",
   },
   {
     slug: "picky-eating-starting-solids",
@@ -168,8 +158,7 @@ export const SPECIALIZED_PROGRAMS: SpecializedProgramData[] = [
       "Plan ingredients, advance vs. morning preparation tasks, and required containers ahead of time so mornings focus on assembly.",
       "Label returned foods as *eaten*, *explored*, or *left behind* to guide narrow adjustments (repeat, change pairing, or pause), and update affected rows cleanly when center rules change.",
     ],
-    paymentProcedure: PAYMENT_PROCEDURE_HOOK,
-    checkoutUrl: "",
+    checkoutUrl: "https://whop.com/checkout/plan_VW6cxe9fqk4ZI",
   },
 ];
 
