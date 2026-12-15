@@ -2,10 +2,14 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getAllInOneBundleData } from "@/data/allInOneBundle";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, ExternalLink, Star } from "lucide-react";
 
 export function AllInOneBundleCard() {
   const bundle = getAllInOneBundleData();
+  const hasCheckoutUrl = Boolean(bundle.checkoutUrl.trim());
+
+  const buyNowClassName =
+    "w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] transition-colors shadow-sm whitespace-nowrap focus:ring-2 focus:ring-[#8A1F42] focus:outline-none";
 
   return (
     <article className="group relative mt-8 sm:mt-10 bg-[#FCF9F3] rounded-2xl border border-[#EADFD2] hover:border-[#8A1F42]/35 transition-all duration-300 shadow-subtle hover:shadow-card overflow-hidden">
@@ -38,11 +42,17 @@ export function AllInOneBundleCard() {
           </div>
         </div>
 
-        {/* Right Info: Concise Bundle Overview, Randomized Review, Explore Course & Payment Hook */}
+        {/* Right Info: Discount Badge, Rating, Description, Pricing & Dual CTAs */}
         <div className="lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between">
           <div>
-            <div className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-[#8A1F42] mb-1.5">
-              {bundle.eyebrow}
+            {/* Eyebrow + 55% OFF Badge */}
+            <div className="flex flex-wrap items-center gap-2.5 mb-2">
+              <span className="text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase text-[#8A1F42]">
+                {bundle.eyebrow}
+              </span>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase bg-[#8A1F42] text-[#F8F2E8] shadow-sm">
+                {bundle.discountBadge}
+              </span>
             </div>
 
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#251C1E] leading-tight group-hover:text-[#4B0C1B] transition-colors">
@@ -91,25 +101,53 @@ export function AllInOneBundleCard() {
             </div>
           </div>
 
-          {/* Bottom Bar: Individual Value, Explore Course CTA & Payment Hook */}
+          {/* Bottom Bar: $290 Bundle Price + Strikethrough Value + Buy Now & Explore Course */}
           <div className="mt-6 pt-4 border-t border-[#EADFD2]/70 relative z-10">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <div className="text-sm sm:text-lg font-serif font-bold text-[#4B0C1B] leading-tight">
-                  ${bundle.combinedIndividualValue} Individual Course Value
+                <div className="flex flex-wrap items-baseline gap-2.5">
+                  <span className="text-2xl sm:text-3xl font-serif font-bold text-[#4B0C1B] leading-none">
+                    {bundle.price}
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium text-[#6E6466] line-through">
+                    ${bundle.combinedIndividualValue} Individual Course Value
+                  </span>
                 </div>
-                <div className="text-[10px] sm:text-xs text-[#6E6466] uppercase tracking-wider">
-                  Complete 6-Stage Library
+                <div className="text-[10px] sm:text-xs text-[#6E6466] uppercase tracking-wider mt-1">
+                  COMPLETE 6-STAGE LIBRARY
                 </div>
               </div>
 
-              <Link
-                href="/all-in-one-bundle"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#4B0C1B] text-[#F8F2E8] group-hover:bg-[#8A1F42] transition-colors shadow-sm whitespace-nowrap focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
-              >
-                <span>Explore Course</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                {hasCheckoutUrl ? (
+                  <a
+                    href={bundle.checkoutUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buyNowClassName}
+                  >
+                    <span>Buy Now</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
+                  </a>
+                ) : (
+                  <Link
+                    href="/all-in-one-bundle"
+                    data-checkout-url="[ATTACH ALL IN ONE BUNDLE WHOP CHECKOUT URL]"
+                    className={buyNowClassName}
+                  >
+                    <span>Buy Now</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-85" />
+                  </Link>
+                )}
+
+                <Link
+                  href="/all-in-one-bundle"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs font-semibold tracking-wider uppercase bg-white border border-[#EADFD2] text-[#4B0C1B] hover:bg-[#F0E0E3]/60 hover:border-[#8A1F42]/35 transition-colors shadow-subtle whitespace-nowrap focus:ring-2 focus:ring-[#8A1F42] focus:outline-none"
+                >
+                  <span>Explore Course</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

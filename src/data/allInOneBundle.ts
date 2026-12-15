@@ -4,6 +4,9 @@ export interface AllInOneBundleData {
   slug: string;
   title: string;
   eyebrow: string;
+  discountBadge: string;
+  price: string;
+  priceNum: number;
   description: string;
   rating: number;
   reviewsCount: number;
@@ -20,10 +23,14 @@ export function getAllInOneBundleData(): AllInOneBundleData {
     slug: "all-in-one-bundle",
     title: "All in One Bundle",
     eyebrow: "COMPLETE LEARNING ACADEMY · STAGES 01–06",
+    discountBadge: "55% OFF",
+    price: "$290",
+    priceNum: 290,
     description:
       "Get all six stage-based KINSHIP programs—from Pre-Conception through Early Childhood—in one complete, self-paced family library.",
     rating: 4.9,
     reviewsCount: 118,
+    // [ATTACH ALL IN ONE BUNDLE WHOP CHECKOUT URL]
     checkoutUrl: "",
     courses: COURSES,
     totalPhases: COURSES.reduce((sum, c) => sum + c.phaseCount, 0),

@@ -60,9 +60,12 @@ export default function AllInOneBundlePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 flex flex-col">
-              <div className="inline-flex items-center gap-2 mb-4">
+              <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#F0E0E3] text-[#4B0C1B] border border-[#8A1F42]/15">
                   {bundle.eyebrow}
+                </span>
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase bg-[#8A1F42] text-[#F8F2E8]">
+                  {bundle.discountBadge}
                 </span>
               </div>
 
@@ -113,19 +116,19 @@ export default function AllInOneBundlePage() {
                 </div>
               </div>
 
-              {/* Combined Value & Checkout Hook */}
+              {/* Bundle Price & Checkout CTA */}
               <div className="mt-8 pt-6 border-t border-[#EADFD2] flex flex-col sm:flex-row sm:items-center gap-5">
                 <div>
-                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6E6466]">
-                    Combined Individual Value
-                  </div>
-                  <div className="flex items-baseline gap-2 mt-0.5">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
                     <span className="text-3xl sm:text-4xl font-serif font-bold text-[#4B0C1B]">
-                      ${bundle.combinedIndividualValue}
+                      {bundle.price}
                     </span>
-                    <span className="text-xs uppercase tracking-wider text-[#6E6466] font-medium">
-                      6 courses
+                    <span className="text-sm font-medium text-[#6E6466] line-through">
+                      ${bundle.combinedIndividualValue} Individual Course Value
                     </span>
+                  </div>
+                  <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6E6466] mt-0.5">
+                    COMPLETE 6-STAGE LIBRARY &middot; {bundle.discountBadge}
                   </div>
                 </div>
 
