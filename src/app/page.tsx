@@ -165,7 +165,7 @@ export default function HomePage() {
             className="object-cover object-[76%_12%]"
           />
           <div className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6 z-20 max-w-[225px] sm:max-w-[265px]">
-            <div className="bg-white/92 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-elevated border border-white/70">
+            <div className="bg-white/95 backdrop-blur-md rounded-xl p-3.5 sm:p-4 shadow-elevated border border-white/80">
               <div className="flex items-center gap-0.5" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <Star
