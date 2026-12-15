@@ -101,14 +101,22 @@ export default function HomePage() {
               Dr Mason Blake, paediatrician and father of 7.
             </p>
 
-            {/* Primary CTA */}
-            <div className="mt-6">
+            {/* Primary CTAs */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#specialized-programs"
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] focus:ring-2 focus:ring-[#4B0C1B] focus:outline-none"
+                className="inline-flex items-center justify-center px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] focus:ring-2 focus:ring-[#4B0C1B] focus:outline-none"
               >
                 View Courses
               </a>
+
+              <Link
+                href="/all-in-one-bundle"
+                className="inline-flex items-center justify-center gap-1.5 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
+              >
+                <span>All-in-One Bundle</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </Link>
             </div>
 
             {/* Aggregate Star Rating */}
@@ -233,7 +241,7 @@ export default function HomePage() {
         className="scroll-mt-20 py-20 lg:py-28 bg-[#F8F2E8] border-b border-[#EADFD2]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#8A1F42]">
               LEARNING ACADEMY
             </span>
@@ -246,31 +254,10 @@ export default function HomePage() {
             <p className="mt-3 text-base text-[#6E6466] leading-relaxed max-w-2xl mx-auto">
               Six comprehensive programs covering pre-conception, pregnancy, newborn, infant, toddler, and early childhood — all designed to help you make more confident parenting decisions.
             </p>
-
-            {/* Two Prominent CTA Buttons Side by Side */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-              <a
-                href="#six-course-cards"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#4B0C1B] text-[#F8F2E8] hover:bg-[#8A1F42] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#4B0C1B] focus:outline-none"
-              >
-                <span>View Courses</span>
-              </a>
-
-              <Link
-                href="/all-in-one-bundle"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#0284C7] focus:outline-none"
-              >
-                <span>All-in-One Bundle</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
           </div>
 
           {/* Six Original Stage-Based Courses: 2 cols mobile/tablet, 3 cols desktop */}
-          <div
-            id="six-course-cards"
-            className="scroll-mt-24 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch"
-          >
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-stretch">
             {COURSES.map((course) => (
               <CourseCard key={course.slug} course={course} />
             ))}

@@ -182,7 +182,7 @@ export default function AllInOneBundlePage() {
                       href={checkoutUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#0284C7] focus:outline-none"
+                      className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
                     >
                       <span>
                         {hasBundlePrice
@@ -195,7 +195,7 @@ export default function AllInOneBundlePage() {
                     <div className="flex flex-col gap-2.5">
                       <a
                         href="#included-courses"
-                        className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#0284C7] focus:outline-none"
+                        className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
                       >
                         <span>Explore All 6 Included Courses</span>
                         <ArrowRight className="w-4 h-4" />
@@ -467,7 +467,7 @@ export default function AllInOneBundlePage() {
                 href={checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-white focus:outline-none"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
               >
                 <span>
                   {hasBundlePrice
@@ -479,7 +479,7 @@ export default function AllInOneBundlePage() {
             ) : (
               <a
                 href="#included-courses"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#0284C7] text-white hover:bg-[#0369A1] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-white focus:outline-none"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200 bg-[#80d9ff] text-[#4B0C1B] hover:bg-[#66CEFA] shadow-md hover:shadow-lg active:scale-[0.98] focus:ring-2 focus:ring-[#80d9ff] focus:outline-none"
               >
                 <span>Review Included Courses</span>
                 <ArrowRight className="w-4 h-4" />
